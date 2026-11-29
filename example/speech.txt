@@ -1,21 +1,17 @@
-Imagine accessing your home files from anywhere: your photos, documents, and media server, even when you're away from home. And you can do it without opening ports on your router.
+You do not need a giant model to get useful local coding help. For a small, well-defined task, a quantized Qwen Coder can be a practical starting point. Today, we’ll set up a compact model and use it to repair one Python function, then verify the patch with tests.
 
-In the previous tutorial, we built a low-cost home file server. Today, we'll connect it securely from outside your home using Tailscale.
+The key is choosing the right size. Qwen two point five Coder is available in several sizes. The one point five billion parameter model is our low-memory baseline. The three billion model is the next step if you have more RAM and want to compare quality. Seven billion is a heavier option, not the starting point for this tutorial.
 
-The idea is simple. Install Tailscale on the home server and on the device you want to use remotely, such as your phone or laptop. Both devices join the same private network, called a tailnet. Tailscale creates an encrypted connection between them. Depending on the network conditions, traffic may travel directly between devices or through an encrypted relay.
+Quantization reduces the size of model weights. For the official GGUF files, Q four K M is about one point one two gigabytes for the one point five billion model, and about two point one gigabytes for the three billion model. That is file size, not the total memory required. The runtime, context, and operating system need additional memory.
 
-First, on a Debian or Ubuntu-based server, install the Tailscale client using the official installation instructions. After installation, run the command shown on screen: sudo tailscale up. Open the authentication link and sign in with your account. Then confirm the server appears in the Tailscale admin console.
+Install Ollama from its official site. Then run the command shown here. Ollama downloads the model the first time and keeps a local copy. After that, you can prompt it from the terminal without sending the coding task to a hosted API.
 
-Next, install Tailscale on your phone from the official app store. Sign in with the same identity provider and switch the connection on. You now have a private route between your phone and the server, even when the phone is using mobile data.
+Now keep the task narrow. Ask it to fix one function, return a minimal patch, explain the bug, and add a few focused tests. Tell it not to refactor unrelated files. A smaller model is much more useful when the prompt limits the amount of work and defines what a correct answer looks like.
 
-To make the server easier to find, use MagicDNS. Instead of remembering a changing local address, you can use the server's device name. If your file share is running, open a compatible file manager and connect to the SMB share using the server's Tailscale name. For a web app such as Nextcloud, use its server name and the port configured for that service.
+Here is our example. The function receives a price and a discount percentage, but the buggy version subtracts the percentage as if it were a currency amount. The corrected expression subtracts the percentage of the price. This code is an illustrative patch, not a measured model benchmark or a recorded model response.
 
-Important: Tailscale provides network connectivity; it does not install or start the file-sharing service for you. The SMB, Nextcloud, or media service must already be running on the server.
+Do not stop at the answer. Inspect the diff, run your tests, and check edge cases such as zero percent and a twenty-five percent discount. The model suggests code; your local test suite decides whether it works in your project.
 
-Now test it properly. Turn off Wi-Fi on your phone so it uses mobile data, keep Tailscale connected, and open the server share or web app. If it loads, remote access is working.
+This setup is a good fit for short snippets, simple bug fixes, small refactors, and test generation. It is not a replacement for a large-context coding agent working across an entire repository. If the task becomes too broad, split it into smaller steps or try the three billion model.
 
-For security, enable multi-factor authentication on your login provider, keep Tailscale updated, approve only devices you recognize, and restrict access to the services you actually need. Do not configure router port forwarding for SMB or expose the server's admin panel to the public internet.
-
-If the connection fails, check that both devices are online in the Tailscale admin console, that the service is running, and that you're using the correct hostname and port.
-
-You now have a private way to reach your home server from anywhere. In the next tutorial, we can add automatic photo backup to turn this storage into a complete personal cloud.
+The takeaway: quantization makes small coding models easier to run, but task scope matters just as much as model size. Next, we’ll compare the one point five and three billion models using the same prompt and tests. Subscribe to ShortPrompt for practical local AI workflows.
