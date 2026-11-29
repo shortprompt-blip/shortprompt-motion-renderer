@@ -1,13 +1,21 @@
-In this tutorial, we’ll build a private home file server using inexpensive hardware you can look for on Amazon. It will store photos, videos and documents, and devices connected to your home Wi-Fi will be able to access the shared folders. We’ll keep the first setup local only: no router port forwarding and no public access from the internet.
+Imagine accessing your home files from anywhere: your photos, documents, and media server, even when you're away from home. And you can do it without opening ports on your router.
 
-For the budget build, look for a small single-board computer or a compact low-power mini NAS kit, a suitable power supply, a case with cooling, a microSD or SSD for the system, and a separate USB 3 storage drive for your files. Check the exact board’s supported operating system, power requirements and storage interface before ordering. Prices change, so compare the complete kit rather than the board alone.
+In the previous tutorial, we built a low-cost home file server. Today, we'll connect it securely from outside your home using Tailscale.
 
-Connect the server to your router with an Ethernet cable. Ethernet is more stable for the server than Wi-Fi, while your phones and laptops can still access it over Wi-Fi. Install OpenMediaVault, complete its initial setup, and update the system. The software interface shown here is a visual reconstruction for explanation, not a live capture.
+The idea is simple. Install Tailscale on the home server and on the device you want to use remotely, such as your phone or laptop. Both devices join the same private network, called a tailnet. Tailscale creates an encrypted connection between them. Depending on the network conditions, traffic may travel directly between devices or through an encrypted relay.
 
-Create a data filesystem on the storage drive, then create a shared folder. Add a dedicated user with a strong password and give that user access only to the folders they need. Enable SMB or Samba sharing for the local network. Do not enable guest access.
+First, on a Debian or Ubuntu-based server, install the Tailscale client using the official installation instructions. After installation, run the command shown on screen: sudo tailscale up. Open the authentication link and sign in with your account. Then confirm the server appears in the Tailscale admin console.
 
-On a Windows computer, open File Explorer and enter the server’s local IP address using two leading backslashes, followed by the share name. Sign in with the account you created. On a phone, use a file manager that supports SMB and connect to the same local address. You can now browse and copy files while connected to your home network.
+Next, install Tailscale on your phone from the official app store. Sign in with the same identity provider and switch the connection on. You now have a private route between your phone and the server, even when the phone is using mobile data.
 
-For security, keep the server updated, use unique passwords, disable services you do not need, and reserve a local IP address in your router. Do not expose the administration panel or SMB port to the internet. If you later want remote access, plan a separate secure VPN setup rather than opening file-sharing ports.
+To make the server easier to find, use MagicDNS. Instead of remembering a changing local address, you can use the server's device name. If your file share is running, open a compatible file manager and connect to the SMB share using the server's Tailscale name. For a web app such as Nextcloud, use its server name and the port configured for that service.
 
-Finally, remember that a server is not a backup by itself. Keep a second copy of important files on another drive and disconnect that backup when it is not being updated. Test restoring a file. The result is a simple private home archive: low-power hardware, shared folders on your Wi-Fi, and a backup routine you control.
+Important: Tailscale provides network connectivity; it does not install or start the file-sharing service for you. The SMB, Nextcloud, or media service must already be running on the server.
+
+Now test it properly. Turn off Wi-Fi on your phone so it uses mobile data, keep Tailscale connected, and open the server share or web app. If it loads, remote access is working.
+
+For security, enable multi-factor authentication on your login provider, keep Tailscale updated, approve only devices you recognize, and restrict access to the services you actually need. Do not configure router port forwarding for SMB or expose the server's admin panel to the public internet.
+
+If the connection fails, check that both devices are online in the Tailscale admin console, that the service is running, and that you're using the correct hostname and port.
+
+You now have a private way to reach your home server from anywhere. In the next tutorial, we can add automatic photo backup to turn this storage into a complete personal cloud.
