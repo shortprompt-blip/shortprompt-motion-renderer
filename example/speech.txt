@@ -1,10 +1,21 @@
-Amazon’s new Ergo model has 1.1 trillion parameters, and its weights are downloadable. But can you run it on your PC? Not realistically.
+Amazon just released Ergo, a one point one trillion parameter open weights model built for coding and agent workflows. But before you try to download it, there is one important detail: open weights does not mean it will fit on a normal gaming PC.
 
-Ergo is a mixture-of-experts model with 55 billion parameters active per token. That sounds smaller, but the full weights still need to be available in memory.
+Ergo is a mixture of experts model. It has one point one trillion parameters in total, and fifty five billion are active for each token. That active count helps with computation, but it does not mean the other weights disappear from memory. The model still needs its full weight set available during inference.
 
-The smallest official checkpoint, MXFP4, is about 626 gigabytes. MXFP8 is 1.17 terabytes, and BF16 is 2.22 terabytes. That is just the model files, before runtime and context memory.
+The smallest official checkpoint is MXFP4, listed at about six hundred twenty six gigabytes. The MXFP8 checkpoint is about one point seventeen terabytes, and BF sixteen is about two point twenty two terabytes. Those are model download sizes, not the complete system memory budget. You also need room for the runtime, the context cache, and the operating system.
 
-So local Ergo means a multi-GPU datacenter server, not a laptop or typical gaming PC. Amazon and the serving frameworks provide vLLM and SGLang support, with hardware-specific recipes.
+So the practical conclusion is simple. Ergo is open weight and can be self-hosted, but this is a multi-GPU server project, not an Ollama-on-a-laptop tutorial. For the MXFP4 checkpoint, current deployment recipes target recent datacenter accelerators. For example, the current vLLM recipe documents an eight-GPU B300 configuration. Other GPU generations use different layouts, so check the exact recipe before renting or configuring hardware.
 
-The model is open-weight, but don’t confuse that with a small local model. For most people, hosted access or a compact coding model is the practical route.
-The full local deployment walkthrough is in the related long video.
+In this tutorial, we’ll prepare a local serving environment using vLLM. First, confirm that the machine has the required GPUs, enough GPU memory for the full checkpoint, fast local storage with more than six hundred twenty six gigabytes free, and a compatible NVIDIA driver. Do not start a download until the storage and hardware checks are complete.
+
+Next, create a clean environment or use the dedicated vLLM container published for Ergo. The model is available from the Amazon FMR collection on Hugging Face. Download the MXFP4 repository with the Hugging Face CLI. This transfers hundreds of gigabytes, so use a reliable connection and a filesystem that supports large files. Keep the model on local high-speed storage rather than a slow network share.
+
+Once the weights are present, launch the server using the Ergo-specific vLLM recipe. The exact command includes tensor parallelism across the GPUs and expert parallelism; additional attention and cache options depend on the validated hardware profile. Use the dedicated Ergo image until support is included in a standard vLLM release. Do not copy a generic single-GPU command and assume it will work for this model.
+
+When the server is ready, it exposes an OpenAI-compatible endpoint. Send a small coding request to the local chat completions route and confirm that the response comes from the machine you control. Then try a narrow task: ask it to explain a function, propose a patch, and generate tests. Review the output and run the tests yourself. A model response is not proof that the code is correct.
+
+There are two important limits. First, a one-million-token context window is a maximum capability, not a sensible default for a first local test. Long context consumes additional memory. Start with a short prompt and a modest output limit. Second, Amazon’s reported speed of more than four hundred tokens per second is a Bedrock result on Trainium three. It is not a promised speed for a self-hosted GPU server.
+
+Ergo is released under Amazon’s Ergo Open-Weights License. That gives access to the weights, but it is more precise to call it open weights rather than assume it is OSI open source. Read the license and acceptable-use policy before redistribution or commercial deployment.
+
+The takeaway: Ergo is genuinely downloadable and self-hostable, but the memory footprint is enormous. If you have the right multi-GPU infrastructure, vLLM is a documented route to test it locally. If you have a consumer PC, the realistic options are hosted inference or a much smaller coding model. Next, we’ll look at compact open-weight coding models that can actually fit on a workstation.
