@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Run Amazon Ergo Locally with vLLM</title>
+<style>
+#sp-ergo-root,#sp-ergo-root *{box-sizing:border-box}
+#sp-ergo-root{position:relative;width:1280px;height:720px;overflow:hidden;background:#050914;color:#f4f8ff;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
+#sp-ergo-root .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#123b5a 0%,transparent 42%),linear-gradient(135deg,#050914,#071827 60%,#120c20)}
+#sp-ergo-root .grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(57,208,239,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,239,.22) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+#sp-ergo-root .top{position:absolute;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:2px;color:#b5d5e7;font-weight:700}
+#sp-ergo-root .pill{border:1px solid #35d7ef;border-radius:99px;padding:8px 13px;background:#082333}
+#sp-ergo-root .rack{position:absolute;right:7%;top:23%;width:30%;height:34%;display:flex;gap:8px;transform:perspective(700px) rotateY(-12deg)}
+#sp-ergo-root .rack span{flex:1;border:1px solid #28799c;border-radius:10px;background:linear-gradient(180deg,#0e2d48,#07111e);box-shadow:0 0 25px rgba(37,194,238,.18);position:relative}
+#sp-ergo-root .rack span:after{content:"";position:absolute;left:15%;right:15%;top:15%;height:70%;background:repeating-linear-gradient(to bottom,#27d4e9 0 5px,transparent 5px 22px);opacity:.65}
+#sp-ergo-root .main{position:absolute;left:6%;right:6%;top:20%;bottom:18%;display:flex;flex-direction:column;justify-content:center;gap:18px}
+#sp-ergo-root .eyebrow{font-size:18px;letter-spacing:3px;color:#50e0f0;font-weight:700}
+#sp-ergo-root h1{font-size:62px;line-height:.98;margin:0;font-weight:900;letter-spacing:-2px;max-width:95%;text-wrap:balance}
+#sp-ergo-root .subtitle{font-size:24px;line-height:1.3;color:#b6c8d8;max-width:88%}
+#sp-ergo-root .data{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;max-width:78%}
+#sp-ergo-root .stat{border:1px solid rgba(61,215,239,.42);background:rgba(5,19,32,.78);border-radius:16px;padding:18px}
+#sp-ergo-root .stat b{display:block;font-size:42px;color:#f6bf66;line-height:1}
+#sp-ergo-root .stat small{display:block;margin-top:10px;color:#a8c6d9;font-size:15px;letter-spacing:1px}
+#sp-ergo-root .terminal{font-family:Consolas,monospace;font-size:17px;line-height:1.55;border:1px solid #25647e;background:rgba(2,9,17,.94);border-radius:15px;padding:20px;max-width:92%;color:#c8f6e8;white-space:pre-wrap;box-shadow:0 18px 50px #0007}
+#sp-ergo-root .bottom{position:absolute;left:5%;right:5%;bottom:5%;}
+#sp-ergo-root .caption{font-size:17px;line-height:1.32;font-weight:700;max-width:94%;margin-bottom:13px;color:#e8f4ff}
+#sp-ergo-root .track{height:5px;background:#ffffff20;border-radius:9px;overflow:hidden}
+#sp-ergo-root .fill{height:100%;width:0;background:linear-gradient(90deg,#35d7ef,#ffbd59)}
+#sp-ergo-root .foot{display:flex;justify-content:space-between;margin-top:9px;color:#91a9bc;font-size:12px;letter-spacing:1px}
+#sp-ergo-root .source{position:absolute;right:5%;top:12%;font-size:11px;color:#6f9ab0;letter-spacing:1px}
+#sp-ergo-root .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:#21c9e8;filter:blur(130px);opacity:.1;right:-15%;bottom:5%}
+</style></head>
+<body style="margin:0;background:#050914">
+<div id="sp-ergo-root">
+<div class="bg"></div><div class="grid"></div><div class="glow"></div>
+<div class="top"><span>SHORTPROMPT / AI HARDWARE</span><span class="pill">AMAZON ERGO</span></div>
+<div class="rack"><span></span><span></span><span></span></div>
+<div class="source" id="source">SOURCE: AMAZON / HUGGING FACE</div>
+<div class="main">
+<div class="eyebrow" id="eyebrow">OPEN WEIGHTS • CODING MODEL</div>
+<h1 id="headline">AMAZON<br>ERGO</h1>
+<div class="subtitle" id="subtitle">1.1 trillion parameters. Can you run it locally?</div>
+<div class="data" id="data"><div class="stat"><b>1.1T</b><small>TOTAL PARAMETERS</small></div><div class="stat"><b>55B</b><small>ACTIVE / TOKEN</small></div></div>
+<div class="terminal" id="terminal" style="display:none"></div>
+</div>
+<div class="bottom"><div class="caption" id="caption">Open weights do not mean small hardware requirements.</div><div class="track"><div class="fill" id="fill"></div></div><div class="foot"><span id="sceneName">INTRO</span><span id="clock">00:00 / 04:29</span></div></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("sp-ergo-root");
+const scenes=[["HOOK", "OPEN WEIGHTS. 1.1T PARAMETERS.", "Open weights does not mean it will fit on a normal PC.", "metric", 18.2], ["ARCHITECTURE", "1.1T TOTAL / 55B ACTIVE", "Mixture of experts: only a subset is active per token.", "moe", 21.9], ["MEMORY", "MXFP4 = 626 GB", "All weights must remain available; active parameters are not total memory.", "memory", 24.0], ["CHECKPOINTS", "MXFP4 / MXFP8 / BF16", "Three official checkpoints, with different download footprints.", "table", 26.1], ["HARDWARE", "8× B300 EXAMPLE", "A documented single-node vLLM recipe; exact layout varies by GPU.", "hardware", 24.0], ["SETUP", "HUGGING FACE → vLLM", "Check the machine, storage, driver, then download the model.", "workflow", 26.9], ["SERVE", "LOCAL OPENAI-COMPATIBLE API", "Launch using the Ergo-specific vLLM recipe and test localhost.", "terminal", 55.0], ["REALITY CHECK", "SELF-HOSTED ≠ CONSUMER PC", "Use short prompts first; verify output and tests.", "takeaway", 73.3]];
+const duration=269.4;
+const nodes={eyebrow:root.querySelector("#eyebrow"),headline:root.querySelector("#headline"),subtitle:root.querySelector("#subtitle"),data:root.querySelector("#data"),terminal:root.querySelector("#terminal"),caption:root.querySelector("#caption"),sceneName:root.querySelector("#sceneName"),clock:root.querySelector("#clock"),fill:root.querySelector("#fill"),source:root.querySelector("#source")};
+const displayData=(kind)=>{
+ nodes.data.style.display="grid";nodes.terminal.style.display="none";
+ if(kind==="metric"){nodes.data.innerHTML='<div class="stat"><b>1.1T</b><small>TOTAL PARAMETERS</small></div><div class="stat"><b>55B</b><small>ACTIVE / TOKEN</small></div>';}
+ else if(kind==="moe"){nodes.data.innerHTML='<div class="stat"><b>8 / 256</b><small>ROUTED EXPERTS</small></div><div class="stat"><b>55B</b><small>ACTIVE PARAMETERS</small></div>';}
+ else if(kind==="memory"){nodes.data.innerHTML='<div class="stat"><b>626 GB</b><small>MXFP4 WEIGHTS</small></div><div class="stat"><b>+ KV</b><small>RUNTIME MEMORY</small></div>';}
+ else if(kind==="table"){nodes.data.innerHTML='<div class="stat"><b>626 GB</b><small>MXFP4</small></div><div class="stat"><b>1.17 TB</b><small>MXFP8</small></div><div class="stat"><b>2.22 TB</b><small>BF16</small></div><div class="stat"><b>FILES</b><small>NOT FULL RAM BUDGET</small></div>';}
+ else if(kind==="hardware"){nodes.data.innerHTML='<div class="stat"><b>4× / 8×</b><small>GPU CONFIGS*</small></div><div class="stat"><b>626 GB</b><small>LOCAL STORAGE MIN</small></div>';}
+ else if(kind==="workflow"){nodes.data.style.display="none";nodes.terminal.style.display="block";nodes.terminal.textContent='1  CHECK GPU + DRIVER\n2  CHECK >626 GB STORAGE\n3  HF CLI DOWNLOAD\n4  vLLM ERGO RECIPE\n5  TEST localhost:8000';}
+ else if(kind==="terminal"){nodes.data.style.display="none";nodes.terminal.style.display="block";nodes.terminal.textContent='hf download Amazon-FMR/Ergo --local-dir ./Ergo\n\ndocker pull vllm/vllm-openai:amazon-fmr-ergo\n\n# Launch with official Ergo hardware recipe\n# TP / EP / attention / KV flags depend on GPUs\n\nPOST http://localhost:8000/v1/chat/completions';}
+ else if(kind==="takeaway"){nodes.data.innerHTML='<div class="stat"><b>LOCAL</b><small>OPEN WEIGHTS</small></div><div class="stat"><b>NOT PC</b><small>DATACENTER SCALE</small></div>';}
+};
+window.SPMOTION={width:1280,height:720,fps:30,duration};
+window.SPMOTION_FRAME=function(time){
+ const t=Math.max(0,Math.min(duration,time));
+ let idx=0, edge=0;
+ for(let i=0;i<scenes.length;i++){edge+=scenes[i][4];if(t<edge||i===scenes.length-1){idx=i;break;}}
+ const s=scenes[idx];
+ nodes.eyebrow.textContent=s[0];nodes.headline.innerHTML=s[1].replace(/\n/g,"<br>");
+ nodes.subtitle.textContent=s[2];nodes.caption.textContent=s[2];
+ nodes.sceneName.textContent=s[0];nodes.clock.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")+" / "+String(Math.floor(duration/60)).padStart(2,"0")+":"+String(Math.floor(duration%60)).padStart(2,"0");
+ nodes.fill.style.width=(t/duration*100)+"%";nodes.source.textContent=idx<2?"SOURCE: AMAZON LAUNCH":idx<5?"SOURCE: HUGGING FACE MODEL CARD":"SOURCE: vLLM ERGO RECIPE";
+ displayData(s[3]);
+ const scale=1+0.025*Math.sin(t/duration*Math.PI*2);root.querySelector(".rack").style.transform="perspective(700px) rotateY(-12deg) scale("+scale+")";
+};
+window.SPMOTION_FRAME(0);
+})();
+</script></body></html>
