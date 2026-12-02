@@ -1,17 +1,10 @@
-You do not need a giant model to get useful local coding help. For a small, well-defined task, a quantized Qwen Coder can be a practical starting point. Today, we’ll set up a compact model and use it to repair one Python function, then verify the patch with tests.
+Amazon’s new Ergo model has 1.1 trillion parameters, and its weights are downloadable. But can you run it on your PC? Not realistically.
 
-The key is choosing the right size. Qwen two point five Coder is available in several sizes. The one point five billion parameter model is our low-memory baseline. The three billion model is the next step if you have more RAM and want to compare quality. Seven billion is a heavier option, not the starting point for this tutorial.
+Ergo is a mixture-of-experts model with 55 billion parameters active per token. That sounds smaller, but the full weights still need to be available in memory.
 
-Quantization reduces the size of model weights. For the official GGUF files, Q four K M is about one point one two gigabytes for the one point five billion model, and about two point one gigabytes for the three billion model. That is file size, not the total memory required. The runtime, context, and operating system need additional memory.
+The smallest official checkpoint, MXFP4, is about 626 gigabytes. MXFP8 is 1.17 terabytes, and BF16 is 2.22 terabytes. That is just the model files, before runtime and context memory.
 
-Install Ollama from its official site. Then run the command shown here. Ollama downloads the model the first time and keeps a local copy. After that, you can prompt it from the terminal without sending the coding task to a hosted API.
+So local Ergo means a multi-GPU datacenter server, not a laptop or typical gaming PC. Amazon and the serving frameworks provide vLLM and SGLang support, with hardware-specific recipes.
 
-Now keep the task narrow. Ask it to fix one function, return a minimal patch, explain the bug, and add a few focused tests. Tell it not to refactor unrelated files. A smaller model is much more useful when the prompt limits the amount of work and defines what a correct answer looks like.
-
-Here is our example. The function receives a price and a discount percentage, but the buggy version subtracts the percentage as if it were a currency amount. The corrected expression subtracts the percentage of the price. This code is an illustrative patch, not a measured model benchmark or a recorded model response.
-
-Do not stop at the answer. Inspect the diff, run your tests, and check edge cases such as zero percent and a twenty-five percent discount. The model suggests code; your local test suite decides whether it works in your project.
-
-This setup is a good fit for short snippets, simple bug fixes, small refactors, and test generation. It is not a replacement for a large-context coding agent working across an entire repository. If the task becomes too broad, split it into smaller steps or try the three billion model.
-
-The takeaway: quantization makes small coding models easier to run, but task scope matters just as much as model size. Next, we’ll compare the one point five and three billion models using the same prompt and tests. Subscribe to ShortPrompt for practical local AI workflows.
+The model is open-weight, but don’t confuse that with a small local model. For most people, hosted access or a compact coding model is the practical route.
+The full local deployment walkthrough is in the related long video.
