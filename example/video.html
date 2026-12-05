@@ -1,77 +1,79 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How to Run Amazon Ergo Locally with vLLM</title>
+<title>Qwen4 Explained: 3.8B Active Parameters</title>
 <style>
-#sp-ergo-root,#sp-ergo-root *{box-sizing:border-box}
-#sp-ergo-root{position:relative;width:1280px;height:720px;overflow:hidden;background:#050914;color:#f4f8ff;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
-#sp-ergo-root .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 20%,#123b5a 0%,transparent 42%),linear-gradient(135deg,#050914,#071827 60%,#120c20)}
-#sp-ergo-root .grid{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(57,208,239,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,239,.22) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
-#sp-ergo-root .top{position:absolute;left:5%;right:5%;top:5%;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:2px;color:#b5d5e7;font-weight:700}
-#sp-ergo-root .pill{border:1px solid #35d7ef;border-radius:99px;padding:8px 13px;background:#082333}
-#sp-ergo-root .rack{position:absolute;right:7%;top:23%;width:30%;height:34%;display:flex;gap:8px;transform:perspective(700px) rotateY(-12deg)}
-#sp-ergo-root .rack span{flex:1;border:1px solid #28799c;border-radius:10px;background:linear-gradient(180deg,#0e2d48,#07111e);box-shadow:0 0 25px rgba(37,194,238,.18);position:relative}
-#sp-ergo-root .rack span:after{content:"";position:absolute;left:15%;right:15%;top:15%;height:70%;background:repeating-linear-gradient(to bottom,#27d4e9 0 5px,transparent 5px 22px);opacity:.65}
-#sp-ergo-root .main{position:absolute;left:6%;right:6%;top:20%;bottom:18%;display:flex;flex-direction:column;justify-content:center;gap:18px}
-#sp-ergo-root .eyebrow{font-size:18px;letter-spacing:3px;color:#50e0f0;font-weight:700}
-#sp-ergo-root h1{font-size:62px;line-height:.98;margin:0;font-weight:900;letter-spacing:-2px;max-width:95%;text-wrap:balance}
-#sp-ergo-root .subtitle{font-size:24px;line-height:1.3;color:#b6c8d8;max-width:88%}
-#sp-ergo-root .data{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;max-width:78%}
-#sp-ergo-root .stat{border:1px solid rgba(61,215,239,.42);background:rgba(5,19,32,.78);border-radius:16px;padding:18px}
-#sp-ergo-root .stat b{display:block;font-size:42px;color:#f6bf66;line-height:1}
-#sp-ergo-root .stat small{display:block;margin-top:10px;color:#a8c6d9;font-size:15px;letter-spacing:1px}
-#sp-ergo-root .terminal{font-family:Consolas,monospace;font-size:17px;line-height:1.55;border:1px solid #25647e;background:rgba(2,9,17,.94);border-radius:15px;padding:20px;max-width:92%;color:#c8f6e8;white-space:pre-wrap;box-shadow:0 18px 50px #0007}
-#sp-ergo-root .bottom{position:absolute;left:5%;right:5%;bottom:5%;}
-#sp-ergo-root .caption{font-size:17px;line-height:1.32;font-weight:700;max-width:94%;margin-bottom:13px;color:#e8f4ff}
-#sp-ergo-root .track{height:5px;background:#ffffff20;border-radius:9px;overflow:hidden}
-#sp-ergo-root .fill{height:100%;width:0;background:linear-gradient(90deg,#35d7ef,#ffbd59)}
-#sp-ergo-root .foot{display:flex;justify-content:space-between;margin-top:9px;color:#91a9bc;font-size:12px;letter-spacing:1px}
-#sp-ergo-root .source{position:absolute;right:5%;top:12%;font-size:11px;color:#6f9ab0;letter-spacing:1px}
-#sp-ergo-root .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:#21c9e8;filter:blur(130px);opacity:.1;right:-15%;bottom:5%}
+#sp-qwen-root,#sp-qwen-root *{box-sizing:border-box}
+#sp-qwen-root{position:relative;width:720px;height:1280px;overflow:hidden;background:#050914;color:#f4f8ff;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
+#sp-qwen-root .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 22%,#124c67 0%,transparent 42%),linear-gradient(145deg,#050914,#071827 60%,#170d25)}
+#sp-qwen-root .grid{position:absolute;inset:0;opacity:.24;background-image:linear-gradient(rgba(57,208,239,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(57,208,239,.2) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+#sp-qwen-root .top{position:absolute;left:5%;right:5%;top:4.5%;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:2px;color:#b5d5e7;font-weight:700}
+#sp-qwen-root .pill{border:1px solid #35d7ef;border-radius:99px;padding:8px 13px;background:#082333}
+#sp-qwen-root .chips{position:absolute;right:5%;top:18%;display:flex;flex-direction:column;gap:10px;width:25%}
+#sp-qwen-root .chip{border:1px solid #28799c;border-radius:12px;padding:14px;background:linear-gradient(140deg,#0d2b42,#07111e);color:#65ddeb;font:700 13px Consolas,monospace;text-align:center;box-shadow:0 0 22px #20c9e822}
+#sp-qwen-root .main{position:absolute;left:6%;right:6%;top:18%;bottom:18%;display:flex;flex-direction:column;justify-content:center;gap:16px}
+#sp-qwen-root .eyebrow{font-size:15px;letter-spacing:3px;color:#50e0f0;font-weight:700}
+#sp-qwen-root h1{font-size:60px;line-height:.98;margin:0;font-weight:900;letter-spacing:-2px;max-width:92%;text-wrap:balance}
+#sp-qwen-root .subtitle{font-size:22px;line-height:1.28;color:#b6c8d8;max-width:88%}
+#sp-qwen-root .panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;max-width:85%}
+#sp-qwen-root .stat{border:1px solid rgba(61,215,239,.42);background:rgba(5,19,32,.82);border-radius:15px;padding:16px}
+#sp-qwen-root .stat b{display:block;font-size:34px;color:#f6bf66;line-height:1}
+#sp-qwen-root .stat small{display:block;margin-top:9px;color:#a8c6d9;font-size:13px;letter-spacing:1px;line-height:1.2}
+#sp-qwen-root .terminal{font-family:Consolas,monospace;font-size:15px;line-height:1.5;border:1px solid #25647e;background:rgba(2,9,17,.95);border-radius:14px;padding:17px;max-width:91%;color:#c8f6e8;white-space:pre-wrap;box-shadow:0 18px 50px #0007}
+#sp-qwen-root .bottom{position:absolute;left:5%;right:5%;bottom:4.5%}
+#sp-qwen-root .caption{font-size:17px;line-height:1.3;font-weight:700;max-width:94%;margin-bottom:11px;color:#e8f4ff}
+#sp-qwen-root .track{height:5px;background:#ffffff20;border-radius:9px;overflow:hidden}
+#sp-qwen-root .fill{height:100%;width:0;background:linear-gradient(90deg,#35d7ef,#ffbd59)}
+#sp-qwen-root .foot{display:flex;justify-content:space-between;margin-top:8px;color:#91a9bc;font-size:11px;letter-spacing:1px}
+#sp-qwen-root .source{position:absolute;right:5%;top:11%;font-size:10px;color:#6f9ab0;letter-spacing:1px}
+#sp-qwen-root .pulse{position:absolute;width:380px;height:380px;border-radius:50%;background:#21c9e8;filter:blur(125px);opacity:.09;right:-15%;bottom:5%}
 </style></head>
 <body style="margin:0;background:#050914">
-<div id="sp-ergo-root">
-<div class="bg"></div><div class="grid"></div><div class="glow"></div>
-<div class="top"><span>SHORTPROMPT / AI HARDWARE</span><span class="pill">AMAZON ERGO</span></div>
-<div class="rack"><span></span><span></span><span></span></div>
-<div class="source" id="source">SOURCE: AMAZON / HUGGING FACE</div>
+<div id="sp-qwen-root">
+<div class="bg"></div><div class="grid"></div><div class="pulse"></div>
+<div class="top"><span>SHORTPROMPT / LOCAL AI</span><span class="pill">QWEN4-35B-A3B</span></div>
+<div class="chips"><div class="chip">MOE ROUTING</div><div class="chip">GGUF QUANT</div><div class="chip">LLAMA.CPP</div></div>
+<div class="source" id="source">SOURCE: HUGGING FACE / QWEN TEAM</div>
 <div class="main">
-<div class="eyebrow" id="eyebrow">OPEN WEIGHTS • CODING MODEL</div>
-<h1 id="headline">AMAZON<br>ERGO</h1>
-<div class="subtitle" id="subtitle">1.1 trillion parameters. Can you run it locally?</div>
-<div class="data" id="data"><div class="stat"><b>1.1T</b><small>TOTAL PARAMETERS</small></div><div class="stat"><b>55B</b><small>ACTIVE / TOKEN</small></div></div>
+<div class="eyebrow" id="eyebrow">LOCAL MODEL • CODING</div>
+<h1 id="headline">QWEN4<br>35B-A3B</h1>
+<div class="subtitle" id="subtitle">3.8 billion active parameters per token.</div>
+<div class="panel" id="panel"><div class="stat"><b>35B</b><small>MAIN MODEL</small></div><div class="stat"><b>3.8B</b><small>ACTIVE / TOKEN</small></div></div>
 <div class="terminal" id="terminal" style="display:none"></div>
 </div>
-<div class="bottom"><div class="caption" id="caption">Open weights do not mean small hardware requirements.</div><div class="track"><div class="fill" id="fill"></div></div><div class="foot"><span id="sceneName">INTRO</span><span id="clock">00:00 / 04:29</span></div></div>
+<div class="bottom"><div class="caption" id="caption">Active parameters do not equal total memory requirements.</div><div class="track"><div class="fill" id="fill"></div></div><div class="foot"><span id="sceneName">INTRO</span><span id="clock">00:00 / 00:58</span></div></div>
 </div>
 <script>
 (()=>{
-const root=document.getElementById("sp-ergo-root");
-const scenes=[["HOOK", "OPEN WEIGHTS. 1.1T PARAMETERS.", "Open weights does not mean it will fit on a normal PC.", "metric", 18.2], ["ARCHITECTURE", "1.1T TOTAL / 55B ACTIVE", "Mixture of experts: only a subset is active per token.", "moe", 21.9], ["MEMORY", "MXFP4 = 626 GB", "All weights must remain available; active parameters are not total memory.", "memory", 24.0], ["CHECKPOINTS", "MXFP4 / MXFP8 / BF16", "Three official checkpoints, with different download footprints.", "table", 26.1], ["HARDWARE", "8× B300 EXAMPLE", "A documented single-node vLLM recipe; exact layout varies by GPU.", "hardware", 24.0], ["SETUP", "HUGGING FACE → vLLM", "Check the machine, storage, driver, then download the model.", "workflow", 26.9], ["SERVE", "LOCAL OPENAI-COMPATIBLE API", "Launch using the Ergo-specific vLLM recipe and test localhost.", "terminal", 55.0], ["REALITY CHECK", "SELF-HOSTED ≠ CONSUMER PC", "Use short prompts first; verify output and tests.", "takeaway", 73.3]];
-const duration=269.4;
-const nodes={eyebrow:root.querySelector("#eyebrow"),headline:root.querySelector("#headline"),subtitle:root.querySelector("#subtitle"),data:root.querySelector("#data"),terminal:root.querySelector("#terminal"),caption:root.querySelector("#caption"),sceneName:root.querySelector("#sceneName"),clock:root.querySelector("#clock"),fill:root.querySelector("#fill"),source:root.querySelector("#source")};
-const displayData=(kind)=>{
- nodes.data.style.display="grid";nodes.terminal.style.display="none";
- if(kind==="metric"){nodes.data.innerHTML='<div class="stat"><b>1.1T</b><small>TOTAL PARAMETERS</small></div><div class="stat"><b>55B</b><small>ACTIVE / TOKEN</small></div>';}
- else if(kind==="moe"){nodes.data.innerHTML='<div class="stat"><b>8 / 256</b><small>ROUTED EXPERTS</small></div><div class="stat"><b>55B</b><small>ACTIVE PARAMETERS</small></div>';}
- else if(kind==="memory"){nodes.data.innerHTML='<div class="stat"><b>626 GB</b><small>MXFP4 WEIGHTS</small></div><div class="stat"><b>+ KV</b><small>RUNTIME MEMORY</small></div>';}
- else if(kind==="table"){nodes.data.innerHTML='<div class="stat"><b>626 GB</b><small>MXFP4</small></div><div class="stat"><b>1.17 TB</b><small>MXFP8</small></div><div class="stat"><b>2.22 TB</b><small>BF16</small></div><div class="stat"><b>FILES</b><small>NOT FULL RAM BUDGET</small></div>';}
- else if(kind==="hardware"){nodes.data.innerHTML='<div class="stat"><b>4× / 8×</b><small>GPU CONFIGS*</small></div><div class="stat"><b>626 GB</b><small>LOCAL STORAGE MIN</small></div>';}
- else if(kind==="workflow"){nodes.data.style.display="none";nodes.terminal.style.display="block";nodes.terminal.textContent='1  CHECK GPU + DRIVER\n2  CHECK >626 GB STORAGE\n3  HF CLI DOWNLOAD\n4  vLLM ERGO RECIPE\n5  TEST localhost:8000';}
- else if(kind==="terminal"){nodes.data.style.display="none";nodes.terminal.style.display="block";nodes.terminal.textContent='hf download Amazon-FMR/Ergo --local-dir ./Ergo\n\ndocker pull vllm/vllm-openai:amazon-fmr-ergo\n\n# Launch with official Ergo hardware recipe\n# TP / EP / attention / KV flags depend on GPUs\n\nPOST http://localhost:8000/v1/chat/completions';}
- else if(kind==="takeaway"){nodes.data.innerHTML='<div class="stat"><b>LOCAL</b><small>OPEN WEIGHTS</small></div><div class="stat"><b>NOT PC</b><small>DATACENTER SCALE</small></div>';}
-};
-window.SPMOTION={width:1280,height:720,fps:30,duration};
+const root=document.getElementById("sp-qwen-root");
+const scenes=[["HOOK", "3.8B ACTIVE?", "Meet Qwen4-35B-A3B.", "metric", 3.9], ["MOE", "256 ROUTED EXPERTS", "Only a subset is selected for each token.", "moe", 15.5], ["FULL MODEL", "≈56B TOTAL", "The PLE table adds substantial model weight.", "memory", 10.5], ["QUANTIZATION", "Q4 36 GB • Q6 51 GB • Q8 59 GB", "Download size differs from live memory use.", "quants", 15.9], ["LOCAL", "LLAMA.CPP SUPPORT", "Full setup and coding test in the related tutorial.", "takeaway", 8.1], ["NEXT STEP", "FULL LOCAL WALKTHROUGH", "Installation, configuration and coding test in the related long video.", "takeaway", 4.9]];
+const duration=58.8;
+const nodes={eyebrow:root.querySelector("#eyebrow"),headline:root.querySelector("#headline"),subtitle:root.querySelector("#subtitle"),panel:root.querySelector("#panel"),terminal:root.querySelector("#terminal"),caption:root.querySelector("#caption"),sceneName:root.querySelector("#sceneName"),clock:root.querySelector("#clock"),fill:root.querySelector("#fill"),source:root.querySelector("#source")};
+function draw(kind){
+ nodes.panel.style.display="grid";nodes.terminal.style.display="none";
+ if(kind==="metric")nodes.panel.innerHTML='<div class="stat"><b>35B</b><small>MAIN PARAMETERS</small></div><div class="stat"><b>3.8B</b><small>ACTIVE / TOKEN</small></div>';
+ else if(kind==="moe")nodes.panel.innerHTML='<div class="stat"><b>256</b><small>ROUTED EXPERTS</small></div><div class="stat"><b>8 + 1</b><small>ROUTED + SHARED</small></div>';
+ else if(kind==="memory")nodes.panel.innerHTML='<div class="stat"><b>20.5B</b><small>PLE EMBEDDINGS</small></div><div class="stat"><b>≈56B</b><small>OVERALL PARAMS</small></div>';
+ else if(kind==="quants")nodes.panel.innerHTML='<div class="stat"><b>36 GB</b><small>Q4_K_M</small></div><div class="stat"><b>51 GB</b><small>Q6_K</small></div><div class="stat"><b>59.4 GB</b><small>Q8_0</small></div><div class="stat"><b>1M</b><small>MAX CONTEXT</small></div>';
+ else if(kind==="preflight")nodes.panel.innerHTML='<div class="stat"><b>40 GB</b><small>FREE DISK TARGET</small></div><div class="stat"><b>~22 GB</b><small>Q4 RESIDENT REF.</small></div><div class="stat"><b>RAM</b><small>HOST + CONTEXT</small></div><div class="stat"><b>VRAM</b><small>GPU OFFLOAD</small></div>';
+ else if(kind==="install"){nodes.panel.style.display="none";nodes.terminal.style.display="block";nodes.terminal.textContent='winget install llama.cpp\n\n# Open a new PowerShell window\nllama --version\n\n# Confirm Qwen4 / qwen4exp support';}
+ else if(kind==="launch"){nodes.panel.style.display="none";nodes.terminal.style.display="block";nodes.terminal.textContent='llama serve -hf \\\nggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M \\\n--ctx-size 4096 \\\n--n-gpu-layers auto';}
+ else if(kind==="coding")nodes.panel.innerHTML='<div class="stat"><b>1</b><small>FIND EDGE CASE</small></div><div class="stat"><b>2</b><small>PROPOSE PATCH</small></div><div class="stat"><b>3</b><small>RUN UNIT TESTS</small></div><div class="stat"><b>4</b><small>MEASURE TOK/S</small></div>';
+ else if(kind==="optimize")nodes.panel.innerHTML='<div class="stat"><b>CTX</b><small>4K → 8K</small></div><div class="stat"><b>GPU</b><small>LAYERS OFFLOAD</small></div>';
+ else if(kind==="takeaway")nodes.panel.innerHTML='<div class="stat"><b>Q4</b><small>START HERE</small></div><div class="stat"><b>CPU + GPU</b><small>MIXED OFFLOAD</small></div>';
+}
+window.SPMOTION={width:720,height:1280,fps:30,duration};
 window.SPMOTION_FRAME=function(time){
  const t=Math.max(0,Math.min(duration,time));
- let idx=0, edge=0;
+ let idx=0,edge=0;
  for(let i=0;i<scenes.length;i++){edge+=scenes[i][4];if(t<edge||i===scenes.length-1){idx=i;break;}}
  const s=scenes[idx];
  nodes.eyebrow.textContent=s[0];nodes.headline.innerHTML=s[1].replace(/\n/g,"<br>");
- nodes.subtitle.textContent=s[2];nodes.caption.textContent=s[2];
- nodes.sceneName.textContent=s[0];nodes.clock.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")+" / "+String(Math.floor(duration/60)).padStart(2,"0")+":"+String(Math.floor(duration%60)).padStart(2,"0");
- nodes.fill.style.width=(t/duration*100)+"%";nodes.source.textContent=idx<2?"SOURCE: AMAZON LAUNCH":idx<5?"SOURCE: HUGGING FACE MODEL CARD":"SOURCE: vLLM ERGO RECIPE";
- displayData(s[3]);
- const scale=1+0.025*Math.sin(t/duration*Math.PI*2);root.querySelector(".rack").style.transform="perspective(700px) rotateY(-12deg) scale("+scale+")";
+ nodes.subtitle.textContent=s[2];nodes.caption.textContent=s[2];nodes.sceneName.textContent=s[0];
+ nodes.clock.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")+" / "+String(Math.floor(duration/60)).padStart(2,"0")+":"+String(Math.floor(duration%60)).padStart(2,"0");
+ nodes.fill.style.width=(t/duration*100)+"%";
+ nodes.source.textContent=idx<3?"SOURCE: QWEN4 MODEL CARD":idx<6?"SOURCE: GGML-ORG GGUF":"SOURCE: LLAMA.CPP DOCUMENTATION";
+ draw(s[3]);
+ const pulse=1+0.035*Math.sin(t*0.55);root.querySelector(".pulse").style.transform="scale("+pulse+")";
 };
 window.SPMOTION_FRAME(0);
 })();
